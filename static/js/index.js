@@ -3,7 +3,7 @@
   const CENTER = STEPS / 2;
 
   // Higher file indices carry less detail (positive ω); img10 is the original output.
-  const frame = (scene, v) => `imgs/slider${scene}/img${STEPS - v}.jpg?v=6`;
+  const frame = (scene, v) => `imgs/slider${scene}/img${STEPS - v}.jpg?v=12`;
 
   function initDemo() {
     document.querySelectorAll('.omega-item').forEach((item) => {
@@ -31,22 +31,30 @@
   }
 
   function initCompare() {
-    document.querySelectorAll('.compare').forEach((el) => {
-      const range = el.querySelector('.compare-range');
-      const update = () => el.style.setProperty('--pos', `${range.value}%`);
-      range.addEventListener('input', update);
-      update();
+    const compares = [...document.querySelectorAll('#cmp .compare')];
+    const ranges = compares.map((el) => el.querySelector('.compare-range'));
+
+    function setPos(value) {
+      compares.forEach((el, i) => {
+        ranges[i].value = value;
+        el.style.setProperty('--pos', `${value}%`);
+      });
+    }
+
+    ranges.forEach((range) => {
+      range.addEventListener('input', () => setPos(range.value));
     });
+    setPos(ranges[0].value);
 
     const scenesEl = document.getElementById('cmp-scenes');
     const viewers = document.querySelectorAll('#cmp .compare');
-    const scenes = ['comp_img1', 'comp_img2'];
+    const scenes = ['comp_img2', 'comp_img3', 'comp_img4', 'comp_img5', 'comp_img1'];
 
     function show(dir) {
       viewers.forEach((el) => {
         const suffix = el.dataset.kind === 'less' ? 'detail-' : 'detail+';
-        el.querySelector('.compare-top').src = `imgs/${dir}/original.jpg?v=6`;
-        el.querySelector('.compare-base').src = `imgs/${dir}/${encodeURIComponent(suffix)}.jpg?v=6`;
+        el.querySelector('.compare-top').src = `imgs/${dir}/original.jpg?v=12`;
+        el.querySelector('.compare-base').src = `imgs/${dir}/${encodeURIComponent(suffix)}.jpg?v=12`;
       });
     }
 
@@ -54,7 +62,7 @@
       const btn = document.createElement('button');
       btn.className = 'demo-thumb' + (i === 0 ? ' is-active' : '');
       btn.setAttribute('aria-label', `Scene ${i + 1}`);
-      btn.innerHTML = `<img src="imgs/${dir}/original.jpg?v=6" alt="">`;
+      btn.innerHTML = `<img src="imgs/${dir}/original.jpg?v=12" alt="">`;
       btn.addEventListener('click', () => {
         scenesEl.querySelectorAll('.demo-thumb').forEach((b) => b.classList.toggle('is-active', b === btn));
         show(dir);
