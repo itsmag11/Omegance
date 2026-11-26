@@ -3,7 +3,7 @@
   const CENTER = STEPS / 2;
 
   // Higher file indices carry less detail (positive ω); img10 is the original output.
-  const frame = (scene, v) => `imgs/slider${scene}/img${STEPS - v}.jpg?v=12`;
+  const frame = (scene, v) => `imgs/slider${scene}/img${STEPS - v}.jpg?v=13`;
 
   function initDemo() {
     document.querySelectorAll('.omega-item').forEach((item) => {
@@ -53,8 +53,8 @@
     function show(dir) {
       viewers.forEach((el) => {
         const suffix = el.dataset.kind === 'less' ? 'detail-' : 'detail+';
-        el.querySelector('.compare-top').src = `imgs/${dir}/original.jpg?v=12`;
-        el.querySelector('.compare-base').src = `imgs/${dir}/${encodeURIComponent(suffix)}.jpg?v=12`;
+        el.querySelector('.compare-top').src = `imgs/${dir}/original.jpg?v=13`;
+        el.querySelector('.compare-base').src = `imgs/${dir}/${encodeURIComponent(suffix)}.jpg?v=13`;
       });
     }
 
@@ -62,7 +62,7 @@
       const btn = document.createElement('button');
       btn.className = 'demo-thumb' + (i === 0 ? ' is-active' : '');
       btn.setAttribute('aria-label', `Scene ${i + 1}`);
-      btn.innerHTML = `<img src="imgs/${dir}/original.jpg?v=12" alt="">`;
+      btn.innerHTML = `<img src="imgs/${dir}/original.jpg?v=13" alt="">`;
       btn.addEventListener('click', () => {
         scenesEl.querySelectorAll('.demo-thumb').forEach((b) => b.classList.toggle('is-active', b === btn));
         show(dir);
